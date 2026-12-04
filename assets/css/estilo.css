@@ -1,0 +1,11 @@
+#meu-carrinho{
+    position: fixed;
+    top: 10rem;
+    right: 1rem;
+    width: min(320px, calc(100% - 2rem));
+    overflow: auto;
+    z-index: 1000;
+
+    padding: 1rem;
+    box-shadow: 0 8px 24px #0002;
+}
