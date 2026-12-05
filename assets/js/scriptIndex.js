@@ -1,24 +1,27 @@
 const produtos = JSON.parse(localStorage.getItem("Produtos")) || [];
 const listaProdutos = document.getElementById("lista-produtos");
 const moeda = valor => Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-
+let favoritos = JSON.parse(localStorage.getItem("favoritos")) || []
 // 1. Preenche o select de categorias automaticamente sem repetir nomes
 function escreveNaTela(produtos) {
     listaProdutos.innerHTML = produtos.length ? produtos.map((produto) => `
-    <div class="col-12 col-sm-6 col-md-4 col-lg-3 my-3">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 my-3">
         <article class="bg-dark text-light p-3 card h-100">
             <div class="card-body">
                 <h3 class="card-title">${produto.nome}</h3>
-                <p class="card-text">Preço: ${moeda(produto.preco)}</p>
-                <p class="card-text">Categoria: ${produto.categoria}</p>
+                <p class="card-text">${moeda(produto.preco)}</p>
+                <p class="card-text badge rounded-pill bg-light-subtle text-dark">${produto.categoria}</p>
             </div>
             <button class="btn btn-outline-warning m-2" onclick="adicionarAoCarrinho(${produto.id})" >Adicionar ao Carrinho</button>
+            <button id="btn-favorito" class="btn ${favoritos.includes(produto.id) ? 'btn-danger' : 'btn-outline-danger'}
+             m-2" onclick="favoritarProduto(${produto.id})">${favoritos.includes(produto.id) ? 'Favoritado' : 'Favorito'}</button>
         </article>
     </div>
     `).join("") : '<div class="col-12"><div class="empty-state">Nenhum produto cadastrado ainda.</div></div>'
 }
 escreveNaTela(produtos)
 
+const btnFavorito = document.getElementById("btn-favorito")
 const filtroCategoria = document.getElementById("filtro-categoria")
 
 const categorias = produtos.map((produto) => produto.categoria)
@@ -98,6 +101,19 @@ function adicionarAoCarrinho(id) {
     localStorage.setItem("carrinho", JSON.stringify(carrinho))
     console.table(carrinho)
     desenhaCarrinho()
+}
+
+
+
+function favoritarProduto(id) {
+    if(favoritos.includes(id)) {
+        favoritos = favoritos.filter(itemId => itemId !== id)
+    } else {
+        favoritos.push(id)
+    }
+    localStorage.setItem("favoritos", JSON.stringify(favoritos))
+    console.table(favoritos)
+    escreveNaTela(produtos)
 }
 
 desenhaCarrinho()
