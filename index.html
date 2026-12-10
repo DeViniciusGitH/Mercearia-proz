@@ -25,31 +25,27 @@
     </header>
     <main>
 
-        <aside id="meu-carrinho" class="bg-light" hidden>
+        <aside id="meu-carrinho" class="bg-light col-sm-2" hidden>
             <h2>Meu Carrinho</h2>
             <div id="itens-carrinho"></div>
             <p>Total: R$ <strong id="total-carrinho"></strong> </p>
         </aside>
 
-        <div class="container my-5 col-sm-8 col-md-8">
-            <div class="d-flex justify-content-between my-3">
-                <div class="d-flex gap-3 col-lg-2 col-md-4">
-                    <select id="filtro-categoria" class="form-select bg-dark text-light w-auto">
-                        <option value="todas">Categorias...</option>
-                    </select>
-
-                    <select id="ordenar-por" class="form-select bg-dark text-light w-auto">
-                        <option value="padrao">Ordenar por...</option>
-                        <option value="nome-asc">Nome (A - Z)</option>
-                        <option value="nome-desc">Nome (Z - A)</option>
-                        <option value="preco-asc">Preço (Menor)</option>
-                        <option value="preco-desc">Preço (Maior)</option>
-                    </select>
-                </div>
-                <div class="p-1">
-                    <button id="btn-carrinho" class="mx-3 btn btn-primary">Carrinho (<span id="contador-carrinho">0</span>)</button>
-                    
-                </div>
+        <div class="container my-5 col-sm-6 col-md-8">
+            <div class="d-flex gap-3 col-lg-2 col-md-4">
+                <select id="filtro-categoria" class="form-select bg-dark text-light w-auto">
+                    <option value="todas">Categorias...</option>
+                </select>
+                <select id="ordenar-por" class="form-select bg-dark text-light w-auto">
+                    <option value="padrao">Ordenar por...</option>
+                    <option value="nome-asc">Nome (A - Z)</option>
+                    <option value="nome-desc">Nome (Z - A)</option>
+                    <option value="preco-asc">Preço (Menor)</option>
+                    <option value="preco-desc">Preço (Maior)</option>
+                </select>
+            </div>
+            <div class="p-1">
+                <button id="btn-carrinho" class="btn btn-primary">Carrinho (<span id="contador-carrinho">0</span>)</button>
             </div>
             <div class="container-fluid bg-secondary-subtle p-5">
                 <h2 class="mb-5">Nosso Catálogo</h2>

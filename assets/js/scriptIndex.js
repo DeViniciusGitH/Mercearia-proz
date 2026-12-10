@@ -37,7 +37,7 @@ filtroCategoria.addEventListener("change", () =>{
     const categoriaSelecionada = filtroCategoria.value
     let produtosFiltrados = []
 
-    if (categoriaSelecionada == "Todas") {
+    if (categoriaSelecionada == "todas") {
         produtosFiltrados = produtos
     } else {
         produtosFiltrados = produtos.filter((produto) => 
@@ -65,7 +65,7 @@ function desenhaCarrinho() {
                 <div>${item.quantidade} x ${moeda(item.preco)}</div>
                 <button class="btn btn-outline-success" onclick='adicionarAoCarrinho(${item.id})'>+</button>
                 <button class="btn btn-outline-secondary" onclick='retirarDoCarrinho(${item.id})'>-</button>
-                <button class="btn btn-outline-secondary" onclick='apagarDoCarrinho(${item.id})'>x</button>
+                <button class="btn btn-outline-danger" onclick='apagarDoCarrinho(${item.id})'>x</button>
             </div>
         `
     }
@@ -103,6 +103,28 @@ function adicionarAoCarrinho(id) {
     desenhaCarrinho()
 }
 
+function retirarDoCarrinho(id) {
+    const index = carrinho.findIndex(item => item.id == id)
+    const item = carrinho[index]
+
+    if (item.quantidade > 1) {
+        item.quantidade--
+    } else {
+        carrinho.splice(index, 1)
+    }
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho))
+    desenhaCarrinho()
+}
+
+function apagarDoCarrinho(id) {
+    const index = carrinho.findIndex(item => item.id == id)
+
+    carrinho.splice(index, 1)
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho))
+    desenhaCarrinho()
+}
 
 
 function favoritarProduto(id) {
