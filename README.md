@@ -36,7 +36,7 @@ Acesse a versão atual publicada no GitHub Pages:
 
 1. Clone este repositório:
    ```bash
-   git clone https://github.com/Mercearia-proz
+   git clone https://github.com/DeViniciusGitH/Mercearia-proz
    ```
 2. Acesse a pasta do projeto e abra o arquivo `index.html` no seu navegador de preferência (ou utilize a extensão *Live Server* no VS Code).
 
